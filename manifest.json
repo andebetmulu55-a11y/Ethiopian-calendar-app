@@ -1,0 +1,10 @@
+{
+  "name": "Ethiopian Calendar",
+  "short_name": "Eth Calendar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#14532d",
+  "description": "Bilingual Ethiopian calendar with holidays and reminders",
+  "icons": []
+}

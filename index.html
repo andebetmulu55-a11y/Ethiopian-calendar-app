@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="A bilingual Ethiopian calendar with holidays, date conversion, personal events and reminders.">
+  <title>Ethiopian Calendar</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand"><div class="flag">🇪🇹</div><div><h1 data-i18n="title">Ethiopian Calendar</h1><p>የኢትዮጵያ ቀን መቁጠሪያ</p></div></div>
+      <div class="toolbar">
+        <label class="sr-only" for="languageSelect">Language</label>
+        <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="am">አማርኛ</option></select>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      </div>
+    </header>
+
+    <!-- Personal profile: displayed immediately below the calendar header -->
+    <section class="profile-section panel" aria-labelledby="profileName">
+      <div class="profile-photo-wrap">
+        <img class="profile-photo"
+     src="images/andebet.jpg"
+     alt="Andebet's Profile Photo"
+     onerror="this.hidden=true;
+     this.nextElementSibling.hidden=false;">
+        <div class="profile-photo-fallback" hidden aria-label="Profile photo placeholder">AM</div>
+      </div>
+      <div class="profile-content">
+        <p class="eyebrow">PERSONAL PROFILE</p>
+        <h2 id="profileName">Andebet Mulu</h2>
+        <p class="profile-role">Student</p>
+        <p class="profile-bio">Section :1</p>
+        <div class="profile-details">
+          <p><span class="detail-icon" aria-hidden="true">🎓</span><span><strong>Institution</strong>University of Gondar</span></p>
+          <p><span class="detail-icon" aria-hidden="true">💻</span><span><strong>Department</strong>Information System</span></p>
+          <p><span class="detail-icon" aria-hidden="true">📚</span><span><strong>Section</strong>Not provided</span></p>
+          <p><span class="detail-icon" aria-hidden="true">🪪</span><span><strong>Student ID</strong>01217</span></p>
+        </div>
+      </div>
+      <aside class="developer-info" aria-labelledby="developerInfoTitle">
+        <h3 id="developerInfoTitle">Developer Information</h3>
+        <p class="developer-name">Andebet Mulu</p>
+        <p>Student developer interested in technology and software development.</p>
+        <span class="developer-tag">Ethiopian Calendar Project</span>
+      </aside>
+    </section>
+
+    <section class="panel about-me" aria-labelledby="aboutMeTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INTRODUCTION</p>
+          <h2 id="aboutMeTitle">About Me</h2>
+        </div>
+        <span aria-hidden="true">👨‍💻</span>
+      </div>
+      <p>
+        I am a student at the <strong>University of Gondar</strong>, studying in the
+        <strong>Information System</strong> department. I am passionate about technology
+        and software development, and I enjoy learning how digital solutions can make
+        everyday tasks easier.
+      </p>
+      <div class="about-interests" aria-label="Interests">
+        <span>Technology</span>
+        <span>Software Development</span>
+        <span>Learning</span>
+      </div>
+    </section>
+
+    <section class="today-card">
+      <div><p class="eyebrow" data-i18n="today">TODAY</p><h2 id="todayDate">Loading...</h2><p id="gregorianDate"></p></div>
+      <div class="today-symbol">📅</div>
+    </section>
+
+    <section class="calendar panel" aria-label="Calendar">
+      <div class="calendar-header">
+        <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous month">‹</button>
+        <div class="month-info"><h2 id="monthName"></h2><p id="monthEnglish"></p></div>
+        <button id="nextBtn" class="nav-btn" type="button" aria-label="Next month">›</button>
+      </div>
+      <div class="weekdays" id="weekdays"></div>
+      <div class="days" id="calendarDays"></div>
+      <div class="legend">
+        <span><i class="legend-box today-color"></i><span data-i18n="todayLegend">Today</span></span>
+        <span><i class="legend-box holiday-color"></i><span data-i18n="holidayLegend">Holiday</span></span>
+        <span><i class="legend-box event-color"></i><span data-i18n="eventLegend">My event</span></span>
+      </div>
+      <button id="todayBtn" class="secondary-btn" data-i18n="goToday" type="button">Go to Today</button>
+    </section>
+
+    <section class="panel detail-panel" id="holidayDetails" aria-live="polite">
+      <h3 data-i18n="selectDate">Select a date</h3><p data-i18n="selectHint">Choose a day to see its details.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="tools">TOOLS</p><h2 data-i18n="converterTitle">Date converter</h2></div><span>⇄</span></div>
+      <div class="converter-grid">
+        <div class="field-group"><label for="gregInput" data-i18n="gregorianDateLabel">Gregorian date</label><input type="date" id="gregInput"><button id="toEthBtn" class="primary-btn" type="button" data-i18n="convertToEth">Convert to Ethiopian</button></div>
+        <div class="field-group"><label for="ethYear" data-i18n="ethiopianDateLabel">Ethiopian date</label><div class="date-parts"><input id="ethDay" type="number" min="1" max="30" value="1" aria-label="Ethiopian day"><select id="ethMonth" aria-label="Ethiopian month"></select><input id="ethYear" type="number" min="1" value="2018" aria-label="Ethiopian year"></div><button id="toGregBtn" class="primary-btn" type="button" data-i18n="convertToGreg">Convert to Gregorian</button></div>
+      </div>
+      <p id="conversionResult" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="organize">ORGANIZE</p><h2 data-i18n="eventsTitle">My events & reminders</h2></div><span>🔔</span></div>
+      <form id="eventForm" class="event-form">
+        <div class="field-group"><label for="eventTitle" data-i18n="eventName">Event name</label><input id="eventTitle" required maxlength="70" placeholder="e.g. Birthday / Exam"></div>
+        <div class="field-group"><label for="eventDate" data-i18n="eventDate">Ethiopian date</label><div class="date-parts"><input id="eventDay" type="number" min="1" max="30" required placeholder="Day"><select id="eventMonth" required aria-label="Event month"></select><input id="eventYear" type="number" min="1" required placeholder="Year"></div></div>
+        <div class="field-group"><label for="eventTime" data-i18n="eventTime">Reminder time (optional)</label><input id="eventTime" type="time"></div>
+        <button class="primary-btn" type="submit" data-i18n="saveEvent">Save event</button>
+      </form>
+      <div class="event-actions"><button id="enableNotifications" class="secondary-btn" type="button" data-i18n="enableNotifications">Enable notifications</button><span id="notificationStatus" class="muted"></span></div>
+      <div id="eventList" class="event-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="find">FIND</p><h2 data-i18n="searchTitle">Search calendar</h2></div><span>⌕</span></div>
+      <input id="searchInput" class="search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search holidays, events or dates...">
+      <div id="searchResults" class="search-results"></div>
+    </section>
+
+    <footer>
+      <strong>🇪🇹 Ethiopian Calendar</strong>
+      <p data-i18n="footer">Bilingual calendar • Works offline after first visit</p>
+      <p class="student-id-footer"><strong>Student ID: 01217</strong></p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
