@@ -1,0 +1,26 @@
+{
+  "name": "ethiopiancalendarapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andebetmulu55-a11y/Ethiopian-calendar-app.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/andebetmulu55-a11y/Ethiopian-calendar-app/issues"
+  },
+  "homepage": "https://github.com/andebetmulu55-a11y/Ethiopian-calendar-app#readme",
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4"
+  }
+}
