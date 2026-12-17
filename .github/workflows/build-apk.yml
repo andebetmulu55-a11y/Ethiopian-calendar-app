@@ -33,7 +33,7 @@ jobs:
         run: npx cap sync android
 
       - name: Generate custom Android icons
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#14532d'
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#14532d'
 
       - name: Build APK
         run: |
